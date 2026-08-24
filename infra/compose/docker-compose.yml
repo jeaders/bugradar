@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bugradar
+      POSTGRES_PASSWORD: bugradar
+      POSTGRES_DB: bugradar
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../db/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bugradar"]
+      interval: 2s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://bugradar:bugradar@postgres:5432/bugradar
+      NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
+
+  bbscope:
+    image: sw33tlie/bbscope:latest
+    restart: unless-stopped
+    environment:
+      BBSCOPE_DB_HOST: postgres
+      BBSCOPE_DB_USER: bugradar
+      BBSCOPE_DB_PASSWORD: bugradar
+      BBSCOPE_DB_NAME: bbscope
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - bbscope_data:/data
+
+volumes:
+  postgres_data:
+  bbscope_data:

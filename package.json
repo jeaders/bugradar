@@ -1,0 +1,32 @@
+{
+  "name": "bugradar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bounty program intelligence platform built on bbscope",
+  "author": "Alex Mirici <alex@mirici.dev>",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "scripts"
+  ],
+  "scripts": {
+    "db:up": "make db-up",
+    "db:down": "make db-down",
+    "db:migrate": "make db-migrate",
+    "db:seed": "make db-seed",
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:api": "echo 'API routes run within Next.js app'",
+    "build": "cd apps/web && npm run build",
+    "lint": "cd apps/web && npm run lint",
+    "typecheck": "cd apps/web && npm run typecheck",
+    "backfill": "cd scripts && npm run backfill",
+    "backfill:dry-run": "cd scripts && npm run backfill:dry-run",
+    "enrich": "cd scripts && npm run enrich",
+    "changes": "cd scripts && npm run changes"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

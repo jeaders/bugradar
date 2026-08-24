@@ -1,0 +1,23 @@
+{
+  "name": "bugradar-backfill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backfill": "tsx scripts/backfill.ts",
+    "backfill:dry-run": "tsx scripts/backfill.ts --dry-run",
+    "enrich": "tsx scripts/enrich.ts",
+    "changes": "tsx scripts/detect-changes.ts"
+  },
+  "dependencies": {
+    "pg": "^8.11.3",
+    "dotenv": "^16.4.5",
+    "date-fns": "^3.6.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "@types/node": "^20.12.0",
+    "@types/pg": "^8.11.6"
+  }
+}
