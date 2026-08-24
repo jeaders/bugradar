@@ -1,20 +1,24 @@
 # BugRadar
 
-![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql&logoColor=white)
 
 **BugRadar** is a modern, real-time bounty program intelligence platform. Track bug bounty programs, monitor target changes, and discover new opportunities across HackerOne, Bugcrowd, Intigriti, YesWeHack, and Immunefi.
 
-![BugRadar Preview](https://via.placeholder.com/1200x600/0f172a/6366f1?text=BugRadar+Preview)
+## ⚠️ Important: GitHub Pages vs. Full Site
+
+GitHub Pages will only show this README.  
+BugRadar is a **full Next.js app** with API routes and a PostgreSQL backend.  
+To use the actual site, deploy via **Vercel** or **Docker** — see [docs/deployment.md](docs/deployment.md).
 
 ## ✨ Features
 
 - 🔍 **Program Discovery** - Browse and search bug bounty programs across 5+ platforms
 - 🎯 **Target Tracking** - Monitor target additions, removals, and updates in real-time
 - 🔔 **Lifecycle Intelligence** - Track program states: New, Active, Suspended, Reactivated, Closed
-- 💰 **Reward Intelligence** - Normalized reward ranges and bounty information
+- 💰 **Reward Intelligence** - Normalized bounty ranges and reward information
 - 📊 **Platform Analytics** - Platform-level statistics and program distribution
 - 🔗 **Canonical Links** - Persistent deep links that survive URL changes
 - 🌐 **Modern UI** - Beautiful, responsive interface with dark mode
@@ -70,7 +74,13 @@ cd upstream && go run *.go poll --db
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the BugRadar web app.
+
+## 🚨 Important Notes
+
+- **GitHub Pages**: This repo's GitHub Pages will show the README, **not** the site. BugRadar is a full-stack app. Deploy it on Vercel, Docker, or a Node.js host.
+- **Database required**: You need PostgreSQL running before starting the app.
+- **bbscope upstream**: Optional but recommended for populating initial data. See setup guide below.
 
 ## 🏗️ Architecture
 
@@ -233,22 +243,26 @@ npm run build                # Build for production
 
 ## 🚢 Deployment
 
-### Vercel (Frontend)
+**GitHub Pages is NOT supported** — this is a full-stack Next.js app requiring a Node.js runtime and PostgreSQL.
 
-1. Connect your GitHub repository to Vercel
-2. Set environment variables:
-   - `DATABASE_URL`
-   - `NEXT_PUBLIC_API_URL`
-3. Deploy
+Recommended deployment options:
+
+### Vercel (Recommended)
+
+See [docs/deployment.md](docs/deployment.md#option-1-vercel-recommended) for step-by-step instructions.
+
+Quick version:
+1. Push to GitHub
+2. Import repo in [vercel.com/new](https://vercel.com/new)
+3. Set `DATABASE_URL` and `NEXT_PUBLIC_API_URL`
+4. Deploy
 
 ### Docker
 
-```bash
-# Build and start all services
-docker compose -f infra/compose/docker-compose.yml up -d
+See [docs/deployment.md](docs/deployment.md#option-2-docker) for Docker deployment.
 
-# View logs
-docker compose -f infra/compose/docker-compose.yml logs -f
+```bash
+docker compose -f infra/compose/docker-compose.yml up -d
 ```
 
 ## 📈 Roadmap
@@ -272,7 +286,9 @@ Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md)
 
 ## 📄 License
 
-This project is licensed under the Apache-2.0 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2024 Alex Mirici - Web Developer
 
 ## 🙏 Acknowledgments
 
