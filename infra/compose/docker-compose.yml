@@ -22,7 +22,7 @@ services:
   web:
     build:
       context: ../apps/web
-      dockerfile: Dockerfile
+      dockerfile: ../apps/web/Dockerfile
     restart: unless-stopped
     ports:
       - "3000:3000"
